@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>College Hockey Team — Home &amp; Coach Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #071426;
+    --card: #10243d;
+    --card-2: #1e314b;
+    --border: #253144;
+    --border-2: #354862;
+    --gold: #f5b82e;
+    --gold-soft: #ffdea5;
+    --gold-bg: #412d00;
+    --muted: #aab6c5;
+    --placeholder: #8591a8;
+    --white: #ffffff;
+    --green: #6bff8f;
+    --green-bg: #003915;
+    --red: #ef4444;
+    --red-text: #ffdad7;
+    --red-bg: #68000a;
+    --late-text: #ffddb8;
+    --late-bg: #472a00;
+    --display: 'Oswald', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--white); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+  .h2 { font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: .5px; text-transform: uppercase; color: var(--white); }
+  .h3 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: .25px; text-transform: uppercase; color: var(--white); }
+  .lead { font-size: 16px; line-height: 26px; color: var(--muted); }
+  .section { padding: 80px 0 81px; border-bottom: 1px solid var(--border); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; font-weight: 600; font-size: 14px; letter-spacing: .7px; text-transform: uppercase; padding: 14px 28px; border: 1px solid transparent; cursor: pointer; transition: opacity .2s, transform .2s; }
+  .btn:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-gold { background: var(--gold); color: var(--bg); }
+  .btn-outline { background: var(--card); border-color: var(--border-2); color: var(--white); }
+  .btn-sm { padding: 10px 17px; font-size: 12px; letter-spacing: .6px; }
+  .btn-block { width: 100%; justify-content: center; }
+  .icon { width: 16px; height: 16px; flex-shrink: 0; object-fit: contain; }
+
+  .pill { display: inline-flex; align-items: center; border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; }
+  .pill-gold { background: var(--gold-bg); color: var(--gold-soft); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-late { background: var(--late-bg); color: var(--late-text); }
+  .pill-absent { background: var(--red-bg); color: var(--red-text); }
+
+  .img-slot { background: linear-gradient(135deg, #1e314b, #0b1a2d); display: flex; align-items: center; justify-content: center; color: var(--placeholder); font-size: 12px; overflow: hidden; position: relative; }
+  .img-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ===== Header ===== */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(7,20,38,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .nav { max-width: 1280px; margin: 0 auto; height: 80px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 8px; background: var(--card); display: flex; align-items: center; justify-content: center; }
+  .brand-mark img { width: 24px; height: 24px; }
+  .brand-name { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
+  .primary-nav { display: flex; gap: 20px; align-items: center; }
+  .primary-nav a { font-weight: 600; font-size: 12px; letter-spacing: .5px; color: var(--muted); white-space: nowrap; }
+  .primary-nav a:first-child, .primary-nav a:hover { color: var(--white); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .login-btn { background: var(--card); border: 1px solid var(--border-2); border-radius: 8px; padding: 9px 17px; display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: 12px; letter-spacing: .5px; color: var(--white); }
+  .join-btn { background: var(--gold); color: var(--bg); border-radius: 8px; padding: 10px 20px; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+  .menu-toggle { display: none; background: none; border: 1px solid var(--border-2); color: var(--white); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 20px; }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; min-height: 990px; border-bottom: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(7,20,38,.8); }
+  .hero-gradient { position: absolute; inset: 0; background: linear-gradient(to right, #071426 0%, rgba(7,20,38,.85) 50%, rgba(7,20,38,.4) 100%); }
+  .hero-inner { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 40px; align-items: center; }
+  .hero-copy { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; }
+  .hero-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #10243d; border: 1px solid var(--gold); border-radius: 8px; padding: 7px 13px; color: var(--gold); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: 64px; line-height: 68px; letter-spacing: .5px; text-transform: uppercase; }
+  .hero p { max-width: 656px; color: var(--muted); font-size: 16px; line-height: 26px; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
+  .hero-card { grid-column: 8 / span 5; background: var(--card); border: 1px solid var(--gold); border-radius: 16px; overflow: hidden; max-width: 448px; width: 100%; justify-self: end; }
+  .hero-card .img-slot { aspect-ratio: 3 / 4; }
+  .hero-card-caption { border-top: 1px solid var(--border); padding: 17px 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-card-caption strong { display: block; font-weight: 600; font-size: 16px; }
+  .hero-card-caption span { font-size: 12px; color: var(--gold); }
+  .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 80px; position: relative; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 21px; display: flex; flex-direction: column; gap: 4px; }
+  .stat-num { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 42px; color: var(--gold); letter-spacing: .25px; }
+  .stat-label { font-size: 14px; color: var(--muted); line-height: 22px; }
+
+  /* ===== Coach intro ===== */
+  .coach-intro { background: var(--card); }
+  .coach-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 40px; align-items: center; }
+  .coach-photo { grid-column: 1 / span 5; background: var(--bg); border: 1px solid var(--border-2); border-radius: 16px; overflow: hidden; }
+  .coach-photo .img-slot { aspect-ratio: 4 / 5; }
+  .coach-details { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 24px; }
+  .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; padding-top: 8px; }
+  .info-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 17px; display: flex; flex-direction: column; gap: 4px; }
+  .info-card.full { grid-column: 1 / span 2; }
+  .info-label { font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .info-value { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--white); }
+  .info-value.gold { color: var(--gold); }
+
+  /* ===== Achievements ===== */
+  .achievements-head { max-width: 672px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .achievements-head .lead { margin-top: 0; }
+  .cards-3-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .card .img-slot { aspect-ratio: 16 / 9; border-radius: 0; }
+  .card-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .card-year { font-family: var(--mono); font-weight: 500; font-size: 14px; color: var(--muted); }
+  .card-body p { font-size: 14px; line-height: 22px; color: var(--muted); }
+
+  /* ===== Registration ===== */
+  .reg-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 40px; align-items: start; }
+  .reg-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .reg-left .lead { margin-top: 0; }
+  .reg-photo { border: 1px solid var(--border-2); border-radius: 16px; overflow: hidden; }
+  .reg-photo .img-slot { aspect-ratio: 4 / 3; }
+  .chip-row { display: flex; gap: 12px; }
+  .chip { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .5px; }
+  .chip img { width: 18px; height: 18px; }
+  .reg-form-card { grid-column: 6 / span 7; background: var(--bg); border: 1px solid var(--border-2); border-radius: 16px; padding: 33px; display: flex; flex-direction: column; gap: 24px; }
+  .form-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 21px; }
+  .form-head h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 30px; letter-spacing: .25px; text-transform: uppercase; color: var(--gold); }
+  .form-head small { font-weight: 600; font-size: 12px; color: var(--muted); letter-spacing: .6px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / span 2; }
+  .field label { font-weight: 600; font-size: 12px; letter-spacing: .5px; }
+  .field label .req { color: var(--gold); }
+  .field input, .field select, .field textarea { background: var(--card); border: 1px solid var(--border-2); border-radius: 8px; padding: 13px 17px; color: var(--white); outline: none; width: 100%; font-size: 14px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--placeholder); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+  .form-note { text-align: center; font-size: 12px; color: var(--muted); line-height: 18px; }
+  .form-status { font-size: 14px; text-align: center; min-height: 20px; }
+  .form-status.ok { color: var(--green); }
+  .form-status.err { color: var(--red); }
+  .form-actions { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+
+  /* ===== Players ===== */
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-pill { border-radius: 9999px; padding: 9px 17px; border: 1px solid var(--border-2); background: var(--card); color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .5px; cursor: pointer; }
+  .filter-pill.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .players-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+  .player { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; position: relative; }
+  .player-photo { aspect-ratio: 3 / 4; position: relative; background: var(--card-2); }
+  .player-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .jersey { position: absolute; top: 12px; right: 12px; background: rgba(7,20,38,.9); border: 1px solid var(--gold); border-radius: 8px; padding: 5px 11px; font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 42px; color: var(--gold); }
+  .player-info { padding: 20px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); }
+  .player-info .pos { font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+  .player-info .name { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: .25px; text-transform: uppercase; }
+  .player-info .meta { font-size: 12px; color: var(--muted); line-height: 18px; }
+  .player-info .stat-line { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--white); padding-top: 13px; border-top: 1px solid var(--border); }
+  .player-info .stat-line img { width: 16px; height: 16px; }
+  .center-btn { display: flex; justify-content: center; padding-top: 8px; }
+
+  /* ===== Schedule ===== */
+  .schedule-tag { background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 8px; padding: 16px 17px 14px; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold-soft); }
+  .day-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .day-tab { border-radius: 8px; padding: 10px 21px; background: var(--bg); border: 1px solid var(--border-2); color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; }
+  .day-tab.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .table-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th { background: var(--card-2); text-align: left; padding: 20px 24px; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--border-2); }
+  td { padding: 18px 24px; border-top: 1px solid var(--border); font-size: 14px; }
+  tr:first-child td { border-top: none; }
+  td.time { font-family: var(--mono); font-weight: 500; color: var(--white); width: 28%; }
+  td.activity { font-weight: 500; color: var(--white); width: 42%; }
+  td.loc { color: var(--muted); width: 30%; }
+
+  /* ===== Attendance ===== */
+  .att-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .stat-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 25px; display: flex; align-items: center; justify-content: space-between; }
+  .stat-card .k { font-weight: 600; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+  .stat-card .v { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 42px; letter-spacing: .25px; }
+  .stat-card .ico { font-family: 'Material Symbols Outlined', sans-serif; font-size: 48px; line-height: 1; }
+  .filters-bar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 17px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .filters-bar .f { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; }
+  .filters-bar label { font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .filters-bar input, .filters-bar select { background: var(--bg); border: 1px solid var(--border-2); border-radius: 8px; height: 40px; padding: 0 14px; color: var(--white); outline: none; width: 100%; }
+  .filters-bar input::placeholder { color: var(--placeholder); }
+
+  /* ===== Matches ===== */
+  .tabs-2col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .match-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .match-tab { border-radius: 8px; padding: 9px 17px; border: 1px solid var(--border-2); background: var(--bg); color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .match-tab.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .matches-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+  .match { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .match-top { display: flex; justify-content: space-between; align-items: center; }
+  .match-tag { font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+  .match-teams { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 13px 0; }
+  .team { display: flex; align-items: center; gap: 10px; }
+  .team.right { flex-direction: row-reverse; text-align: right; }
+  .badge { width: 36px; height: 36px; border-radius: 9999px; border: 1px solid var(--border-2); background: var(--card-2); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--white); flex-shrink: 0; }
+  .badge.gold { border-color: var(--gold); background: var(--card); color: var(--gold); }
+  .team-name { font-weight: 600; font-size: 16px; line-height: 24px; }
+  .vs { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--muted); }
+  .match-meta { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); }
+  .match-meta div { display: flex; gap: 8px; align-items: center; }
+  .match-meta img { width: 16px; height: 16px; }
+  .link-row { display: flex; justify-content: flex-end; }
+  .link-row a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+
+  /* ===== Gallery ===== */
+  .gallery-head { max-width: 672px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+  .gallery-head .lead { margin-top: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .gallery-item { position: relative; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; display: block; }
+  .gallery-item .img-slot { position: absolute; inset: 0; }
+  .gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(7,20,38,.85); border-top: 1px solid var(--border); padding: 23px 16px 19px; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+
+  /* ===== FAQ ===== */
+  .faq { max-width: 896px; margin: 0 auto; padding: 0 24px; }
+  .faq h2 { text-align: center; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+  .faq-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .faq-q { width: 100%; background: none; border: none; color: var(--white); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-weight: 600; font-size: 16px; line-height: 24px; cursor: pointer; }
+  .faq-q img { width: 24px; height: 24px; transition: transform .2s; }
+  .faq-item.open .faq-q img { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0 24px 16px; color: var(--muted); font-size: 14px; line-height: 22px; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ===== Contact ===== */
+  .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 40px; align-items: start; }
+  .contact-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .contact-left .lead { margin-top: 0; }
+  .contact-list { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
+  .contact-item { display: flex; gap: 12px; align-items: flex-start; }
+  .contact-item img { width: 18px; height: 18px; margin-top: 2px; }
+  .contact-item .k { font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .contact-item .v { font-size: 14px; line-height: 22px; }
+  .contact-item .v.mono { font-family: var(--mono); }
+  .contact-form-card { grid-column: 6 / span 7; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 33px 33px 53px; }
+  .contact-form-card .form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .contact-form-card textarea { min-height: 120px; resize: vertical; }
+
+  /* ===== Footer ===== */
+  .site-footer { background: var(--card); padding: 48px 0; }
+  .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px; border-bottom: 1px solid var(--border); padding-bottom: 41px; }
+  .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+  .footer-brand .brand { gap: 12px; }
+  .footer-brand .brand-mark { width: 36px; height: 36px; background: var(--bg); }
+  .footer-brand .brand-mark img { width: 20px; height: 20px; }
+  .footer-brand p { font-size: 12px; line-height: 18px; color: var(--muted); }
+  .footer-col h4 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: .25px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col a, .footer-col p { font-size: 12px; line-height: 18px; color: var(--muted); }
+  .footer-col p + p { margin-top: 8px; }
+  .footer-col .mono { font-family: var(--mono); }
+  .social { display: flex; gap: 12px; margin-bottom: 12px; }
+  .social a { width: 40px; height: 40px; border: 1px solid var(--border-2); border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .social img { width: 16px; height: 16px; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 12px; color: var(--muted); }
+  .admin-link { color: var(--gold) !important; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .primary-nav { display: none; }
+    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .primary-nav.open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0; background: var(--bg); padding: 16px 24px; gap: 14px; border-bottom: 1px solid var(--border); }
+    .cards-3-4, .players-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .stats-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .matches-grid, .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 860px) {
+    .hero { min-height: auto; }
+    .hero-copy, .hero-card, .coach-photo, .coach-details, .reg-left, .reg-form-card, .contact-left, .contact-form-card { grid-column: 1 / -1; }
+    .hero-card { justify-self: start; }
+    .hero h1 { font-size: 44px; line-height: 50px; }
+    .h2 { font-size: 36px; line-height: 42px; }
+    .coach-grid, .reg-grid, .contact-grid { grid-template-columns: 1fr; }
+    .chip-row { flex-wrap: wrap; }
+    .chip { flex: 1 1 45%; }
+    .stat-cards { grid-template-columns: 1fr; }
+    .tabs-2col { grid-template-columns: 1fr; }
+    .match-tabs { justify-content: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .container, .nav { padding-left: 16px; padding-right: 16px; }
+    .section { padding: 56px 0; }
+    .h2 { font-size: 30px; line-height: 36px; }
+    .hero-inner { padding: 56px 16px; }
+    .hero h1 { font-size: 36px; line-height: 42px; }
+    .cards-3-4, .players-grid, .matches-grid, .gallery, .stats-row, .footer-grid { grid-template-columns: 1fr; }
+    .info-grid, .form-grid, .contact-form-card .form-grid { grid-template-columns: 1fr; }
+    .info-card.full, .field.full { grid-column: auto; }
+    .reg-form-card, .contact-form-card { padding: 22px; }
+    .join-btn { display: none; }
+    .login-btn span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#home" class="brand" aria-label="Hockey Team home">
+      <span class="brand-mark"><img src="assets/logo.svg" alt="" /></span>
+      <span class="brand-name">Hockey Team</span>
+    </a>
+    <div class="primary-nav" id="primaryNav">
+      <a href="#home">Home</a>
+      <a href="#coach">About Coach</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#players">Players</a>
+      <a href="#schedule">Practice Schedule</a>
+      <a href="#attendance">Attendance</a>
+      <a href="#matches">Matches</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="login-btn"><img class="icon" src="assets/login-icon.svg" alt="" /><span>Login</span></a>
+      <a href="#register" class="join-btn">Join Our Team</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== 4. Hero ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="img-slot" style="height:100%"><img src="assets/hero-bg.jpg" alt="College field hockey team competing on a green AstroTurf pitch under stadium floodlights" /></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge"><img class="icon" src="assets/badge-icon.svg" alt="" style="width:14px;height:14px" /> Official College Hockey Team</span>
+      <h1>Building Champions<br />Through Discipline,<br />Dedication<br />&amp; Teamwork.</h1>
+      <p>Welcome to our college hockey team. A platform dedicated to developing talented athletes, building winning teams, and creating unforgettable sporting achievements through professional coaching and teamwork.</p>
+      <div class="hero-ctas">
+        <a href="#register" class="btn btn-gold">Join Our Team <img class="icon" src="assets/arrow-icon.svg" alt="" style="width:16px;height:16px" /></a>
+        <a href="#achievements" class="btn btn-outline">Explore Achievements</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="img-slot"><img src="assets/coach-hero.jpg" alt="Head Field Hockey Coach standing on the green turf pitch" /></div>
+      <div class="hero-card-caption">
+        <div>
+          <strong>Coach Kannan L</strong>
+          <span>Head Field Hockey Coach · FIH Level 2</span>
+        </div>
+        <span class="pill pill-gold">Varsity Lead</span>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="position:relative;">
+    <div class="stats-row" style="margin-bottom:80px;">
+      <div class="stat"><span class="stat-num">14+</span><span class="stat-label">Years of Coaching Experience</span></div>
+      <div class="stat"><span class="stat-num">28</span><span class="stat-label">Tournament Achievements</span></div>
+      <div class="stat"><span class="stat-num">180+</span><span class="stat-label">Trained Players</span></div>
+      <div class="stat"><span class="stat-num">11</span><span class="stat-label">Championship Victories</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. Coach Introduction ===== -->
+<section class="section coach-intro" id="coach">
+  <div class="container">
+    <div class="coach-grid">
+      <div class="coach-photo">
+        <div class="img-slot"><img src="assets/coach-intro.jpg" alt="Head Coach Kannan L on the college field hockey turf" /></div>
+      </div>
+      <div class="coach-details">
+        <span class="eyebrow">Meet Our Coach</span>
+        <h2 class="h2">Leadership That<br />Creates Champions.</h2>
+        <p class="lead">Our coach is committed to developing skilled, confident, and disciplined athletes. With a focus on professional training, strategic gameplay, and individual player development, our mission is to bring out the best in every student.</p>
+        <div class="info-grid">
+          <div class="info-card"><span class="info-label">Coach Name</span><span class="info-value">Coach Kannan L</span></div>
+          <div class="info-card"><span class="info-label">Coaching Experience</span><span class="info-value">14+ Years (Collegiate &amp; State)</span></div>
+          <div class="info-card"><span class="info-label">Specialization</span><span class="info-value gold">Field Hockey</span></div>
+          <div class="info-card"><span class="info-label">Institution</span><span class="info-value">Sona College of Technology, Salem</span></div>
+          <div class="info-card full"><span class="info-label">Position</span><span class="info-value">Head Hockey Coach &amp; Athletic Director</span></div>
+        </div>
+        <div style="padding-top:8px;">
+          <a href="#coach" class="btn btn-gold">Know More About Our Coach <img class="icon" src="assets/arrow-icon.svg" alt="" style="width:16px;height:16px" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Coach Achievements ===== -->
+<section class="section" id="achievements">
+  <div class="container">
+    <div class="achievements-head">
+      <span class="eyebrow">Achievements</span>
+      <h2 class="h2">Achievements That Define<br />Excellence.</h2>
+      <p class="lead">Every milestone represents dedication, teamwork, perseverance, and a commitment to sporting excellence.</p>
+    </div>
+    <div class="cards-3-4">
+      <article class="card">
+        <div class="img-slot"><img src="assets/ach-1.jpg" alt="College field hockey team celebrating with championship trophy" /></div>
+        <div class="card-body">
+          <div class="card-top"><span class="eyebrow">Championship Victories</span><span class="card-year">2025</span></div>
+          <h3 class="h3">Inter-University Gold Cup</h3>
+          <p>Secured back-to-back regional championship titles with an undefeated turf record across 12 fixtures.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="img-slot"><img src="assets/ach-2.jpg" alt="Head coach guiding players during a tactical timeout" /></div>
+        <div class="card-body">
+          <div class="card-top"><span class="eyebrow">Coaching Recognition</span><span class="card-year">2024</span></div>
+          <h3 class="h3">Collegiate Coach of the Year</h3>
+          <p>Honored by the State Collegiate Sports Board for tactical innovation and outstanding athletic mentorship.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="img-slot"><img src="assets/ach-3.jpg" alt="College field hockey squad in pre-match team huddle" /></div>
+        <div class="card-body">
+          <div class="card-top"><span class="eyebrow">Team Achievements</span><span class="card-year">2024</span></div>
+          <h3 class="h3">National Zonal Finalists</h3>
+          <p>Top-two finish in the 32-team Inter-Collegiate Invitational with the tournament's best defensive record.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="img-slot"><img src="assets/ach-4.jpg" alt="Field hockey players executing dawn agility drills" /></div>
+        <div class="card-body">
+          <div class="card-top"><span class="eyebrow">Player Development</span><span class="card-year">2023–26</span></div>
+          <h3 class="h3">18 State Squad Selections</h3>
+          <p>Eighteen student-athletes graduated from our structured training program to represent state and national squads.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. Player Registration ===== -->
+<section class="section" id="register" style="background:var(--card);">
+  <div class="container">
+    <div class="reg-grid">
+      <div class="reg-left">
+        <span class="eyebrow">Join The Squad</span>
+        <h2 class="h2">Become a Part of<br />Our Hockey Team.</h2>
+        <p class="lead">Open to all enrolled undergraduate and postgraduate students. Whether you are an experienced turf player or eager to learn the fundamentals, trials are open for the upcoming championship season.</p>
+        <div class="reg-photo">
+          <div class="img-slot"><img src="assets/register-photo.jpg" alt="Students training on the college field hockey turf" /></div>
+        </div>
+        <div class="chip-row">
+          <div class="chip"><img src="assets/icon-training.svg" alt="" />Professional<br />Training</div>
+          <div class="chip"><img src="assets/icon-teamwork.svg" alt="" />Teamwork</div>
+          <div class="chip"><img src="assets/icon-skill.svg" alt="" />Skill<br />Development</div>
+        </div>
+      </div>
+
+      <div class="reg-form-card">
+        <div class="form-head">
+          <h3>Player Registration</h3>
+          <small>* Required fields</small>
+        </div>
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="name">Student Full Name <span class="req">*</span></label>
+              <input id="name" name="name" type="text" placeholder="e.g. Aarav Nair" required />
+            </div>
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input id="email" name="email" type="email" placeholder="student@college.edu" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 (555) 234-5678" required />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold btn-block" id="submitBtn">Submit Registration</button>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">Your information will be used for college hockey team registration and communication.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. Meet Our Players ===== -->
+<section class="section" id="players">
+  <div class="container">
+    <div class="section-head">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:672px;">
+        <h2 class="h2">Meet the Team.<br />Know the Players.</h2>
+        <p class="lead">Meet the talented students who represent our college with pride and passion.</p>
+      </div>
+      <div class="filter-row" id="playerFilters">
+        <button class="filter-pill active" data-filter="all">All Players</button>
+        <button class="filter-pill" data-filter="Forward">Forward</button>
+        <button class="filter-pill" data-filter="Midfielder">Midfielder</button>
+        <button class="filter-pill" data-filter="Defender">Defender</button>
+        <button class="filter-pill" data-filter="Goalkeeper">Goalkeeper</button>
+      </div>
+    </div>
+    <div class="players-grid">
+      <article class="player" data-pos="Forward">
+        <div class="player-photo"><img src="assets/player-1.jpg" alt="Rohan Verma, Forward #09" /><span class="jersey">#09</span></div>
+        <div class="player-info">
+          <span class="pos">Forward</span>
+          <span class="name">Rohan Verma</span>
+          <span class="meta">Mechanical Eng. · Final Year</span>
+          <span class="stat-line"><img src="assets/icon-star.svg" alt="" />Top Scorer · 19 Goals</span>
+        </div>
+      </article>
+      <article class="player" data-pos="Midfielder">
+        <div class="player-photo"><img src="assets/player-2.jpg" alt="Kabir Deshmukh, Midfielder #07" /><span class="jersey">#07</span></div>
+        <div class="player-info">
+          <span class="pos">Midfielder</span>
+          <span class="name">Kabir Deshmukh</span>
+          <span class="meta">Computer Science · Third Year</span>
+          <span class="stat-line"><img src="assets/icon-captain.svg" alt="" />Team Captain · 14 Assists</span>
+        </div>
+      </article>
+      <article class="player" data-pos="Defender">
+        <div class="player-photo"><img src="assets/player-3.jpg" alt="Siddharth Menon, Defender #04" /><span class="jersey">#04</span></div>
+        <div class="player-info">
+          <span class="pos">Defender</span>
+          <span class="name">Siddharth Menon</span>
+          <span class="meta">Business Admin · Third Year</span>
+          <span class="stat-line"><img src="assets/icon-award.svg" alt="" />Best Defender Award 2025</span>
+        </div>
+      </article>
+      <article class="player" data-pos="Goalkeeper">
+        <div class="player-photo"><img src="assets/player-4.jpg" alt="Devansh Kulkarni, Goalkeeper #01" /><span class="jersey">#01</span></div>
+        <div class="player-info">
+          <span class="pos">Goalkeeper</span>
+          <span class="name">Devansh Kulkarni</span>
+          <span class="meta">Electrical Eng. · Second Year</span>
+          <span class="stat-line"><img src="assets/icon-glove.svg" alt="" />9 Clean Sheets · Golden Glove</span>
+        </div>
+      </article>
+    </div>
+    <div class="center-btn" style="margin-top:24px;">
+      <a href="#players" class="btn btn-outline">View All Players</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. Daily Practice Schedule ===== -->
+<section class="section" id="schedule" style="background:var(--card);">
+  <div class="container">
+    <div class="section-head">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:672px;">
+        <h2 class="h2">Discipline Starts with<br />Daily Practice.</h2>
+        <p class="lead">A structured training routine designed to improve fitness, technical skills, teamwork, and match performance.</p>
+      </div>
+      <span class="schedule-tag">Consistency builds champions.</span>
+    </div>
+    <div class="day-tabs" id="dayTabs" style="margin-bottom:24px;">
+      <button class="day-tab active" data-day="Monday">Monday</button>
+      <button class="day-tab" data-day="Tuesday">Tuesday</button>
+      <button class="day-tab" data-day="Wednesday">Wednesday</button>
+      <button class="day-tab" data-day="Thursday">Thursday</button>
+      <button class="day-tab" data-day="Friday">Friday</button>
+      <button class="day-tab" data-day="Saturday">Saturday</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Time Slot</th><th>Practice Activity</th><th>Location</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="time">6:00 AM – 6:15 AM</td><td class="activity">Warm-up and Stretching</td><td class="loc">Main AstroTurf Field</td></tr>
+          <tr><td class="time">6:15 AM – 6:45 AM</td><td class="activity">Physical Fitness Training</td><td class="loc">Athletic Track &amp; Turf</td></tr>
+          <tr><td class="time">6:45 AM – 7:15 AM</td><td class="activity">Hockey Skills and Dribbling</td><td class="loc">North Half Pitch</td></tr>
+          <tr><td class="time">7:15 AM – 7:45 AM</td><td class="activity">Team Practice and Match Strategies</td><td class="loc">Main AstroTurf Field</td></tr>
+          <tr><td class="time">7:45 AM – 8:00 AM</td><td class="activity">Cool Down and Recovery</td><td class="loc">Team Recovery Zone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. Player Attendance ===== -->
+<section class="section" id="attendance">
+  <div class="container">
+    <div class="section-head">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:672px;">
+        <h2 class="h2">Track Participation.<br />Build Discipline.</h2>
+        <p class="lead">An organized attendance system helps coaches monitor participation and maintain consistent training habits.</p>
+      </div>
+      <div class="att-actions">
+        <button class="btn btn-outline btn-sm"><img class="icon" src="assets/icon-monthly.svg" alt="" />Monthly Overview</button>
+        <button class="btn btn-gold btn-sm"><img class="icon" src="assets/icon-export.svg" alt="" />Export Report</button>
+      </div>
+    </div>
+    <div class="stat-cards" style="margin-bottom:20px;">
+      <div class="stat-card"><div><div class="k">Total Players</div><div class="v">32</div></div><span class="ico" style="color:var(--gold)">groups</span></div>
+      <div class="stat-card"><div><div class="k">Present Today</div><div class="v" style="color:#22c55e">28</div></div><span class="ico" style="color:#22c55e">check_circle</span></div>
+      <div class="stat-card"><div><div class="k">Absent Today</div><div class="v" style="color:var(--red)">4</div></div><span class="ico" style="color:var(--red)">cancel</span></div>
+    </div>
+    <div class="filters-bar" style="margin-bottom:20px;">
+      <div class="f"><label for="searchPlayer">Search Player</label><input id="searchPlayer" type="text" placeholder="Name or register no..." /></div>
+      <div class="f"><label for="deptFilter">Department</label>
+        <select id="deptFilter"><option>All Departments</option><option>Mechanical Eng.</option><option>Computer Science</option><option>Business Admin</option><option>Electrical Eng.</option></select>
+      </div>
+      <div class="f"><label for="dateFilter">Date</label><input id="dateFilter" type="date" value="2026-12-20" /></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Player Name</th><th>Register Number</th><th>Department</th><th>Date</th><th>Attendance Status</th><th style="text-align:right">History</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight:600">Rohan Verma</td><td style="font-family:var(--mono);color:var(--muted)">23ME1018</td><td style="color:var(--muted)">Mechanical Eng.</td><td style="font-family:var(--mono);color:var(--muted)">2026-12-20</td><td><span class="pill pill-green">Present</span></td><td style="text-align:right;color:var(--gold);font-weight:600;font-size:12px">View Log</td></tr>
+          <tr><td style="font-weight:600">Kabir Deshmukh</td><td style="font-family:var(--mono);color:var(--muted)">24CS1007</td><td style="color:var(--muted)">Computer Science</td><td style="font-family:var(--mono);color:var(--muted)">2026-12-20</td><td><span class="pill pill-green">Present</span></td><td style="text-align:right;color:var(--gold);font-weight:600;font-size:12px">View Log</td></tr>
+          <tr><td style="font-weight:600">Siddharth Menon</td><td style="font-family:var(--mono);color:var(--muted)">24BA1044</td><td style="color:var(--muted)">Business Admin</td><td style="font-family:var(--mono);color:var(--muted)">2026-12-20</td><td><span class="pill pill-late">Late</span></td><td style="text-align:right;color:var(--gold);font-weight:600;font-size:12px">View Log</td></tr>
+          <tr><td style="font-weight:600">Devansh Kulkarni</td><td style="font-family:var(--mono);color:var(--muted)">25EE1021</td><td style="color:var(--muted)">Electrical Eng.</td><td style="font-family:var(--mono);color:var(--muted)">2026-12-20</td><td><span class="pill pill-absent">Absent</span></td><td style="text-align:right;color:var(--gold);font-weight:600;font-size:12px">View Log</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11. Matches & Tournaments ===== -->
+<section class="section" id="matches" style="background:var(--card);">
+  <div class="container">
+    <div class="section-head">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:656px;">
+        <h2 class="h2">Upcoming Matches &amp;<br />Tournaments.</h2>
+        <p class="lead">Stay connected with our latest matches, tournament participation, and sporting events.</p>
+      </div>
+      <div class="match-tabs" id="matchTabs">
+        <button class="match-tab active">Upcoming Matches</button>
+        <button class="match-tab">Completed Matches</button>
+        <button class="match-tab">Tournament History</button>
+      </div>
+    </div>
+    <div class="matches-grid">
+      <article class="match">
+        <div class="match-top"><span class="match-tag">State Collegiate Cup</span><span class="pill pill-gold">Scheduled</span></div>
+        <div class="match-teams">
+          <div class="team"><span class="badge gold">SC</span><span class="team-name">Sona<br />College</span></div>
+          <span class="vs">VS</span>
+          <div class="team right"><span class="team-name">National<br />Tech</span><span class="badge">NT</span></div>
+        </div>
+        <div class="match-meta">
+          <div><img src="assets/icon-clock.svg" alt="" />Dec 28, 2026 · 4:30 PM</div>
+          <div><img src="assets/icon-location.svg" alt="" />Main AstroTurf Stadium</div>
+        </div>
+      </article>
+      <article class="match">
+        <div class="match-top"><span class="match-tag">Zonal Quarterfinal</span><span class="pill pill-gold">Scheduled</span></div>
+        <div class="match-teams">
+          <div class="team"><span class="badge gold">SC</span><span class="team-name">Sona<br />College</span></div>
+          <span class="vs">VS</span>
+          <div class="team right"><span class="team-name">City Sports<br />Univ</span><span class="badge">CS</span></div>
+        </div>
+        <div class="match-meta">
+          <div><img src="assets/icon-clock.svg" alt="" />Jan 04, 2027 · 3:00 PM</div>
+          <div><img src="assets/icon-location.svg" alt="" />Olympic Turf Arena</div>
+        </div>
+      </article>
+      <article class="match">
+        <div class="match-top"><span class="match-tag">Invitational Friendly</span><span class="pill pill-gold">Confirmed</span></div>
+        <div class="match-teams">
+          <div class="team"><span class="badge gold">SC</span><span class="team-name">Sona<br />College</span></div>
+          <span class="vs">VS</span>
+          <div class="team right"><span class="team-name">Royal<br />Academy</span><span class="badge">RA</span></div>
+        </div>
+        <div class="match-meta">
+          <div><img src="assets/icon-clock.svg" alt="" />Jan 12, 2027 · 6:00 PM</div>
+          <div><img src="assets/icon-location.svg" alt="" />Main AstroTurf Stadium</div>
+        </div>
+      </article>
+    </div>
+    <div class="link-row" style="margin-top:24px;">
+      <a href="#matches">View Full Match Center &amp; Sports Gallery <img class="icon" src="assets/arrow-icon.svg" alt="" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12. Sports Gallery ===== -->
+<section class="section">
+  <div class="container">
+    <div class="gallery-head">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="h2">Moments Beyond the Game.</h2>
+      <p class="lead">Explore the dedication, teamwork, training, and unforgettable moments of our hockey team.</p>
+    </div>
+    <div class="gallery">
+      <a href="#" class="gallery-item"><div class="img-slot"><img src="assets/gallery-1.jpg" alt="Daily practice session on green turf" /></div><span class="gallery-caption">Daily Practice Sessions</span></a>
+      <a href="#" class="gallery-item"><div class="img-slot"><img src="assets/gallery-2.jpg" alt="Team group huddle on turf" /></div><span class="gallery-caption">Team Group Photographs</span></a>
+      <a href="#" class="gallery-item"><div class="img-slot"><img src="assets/gallery-3.jpg" alt="Field hockey tournament match action" /></div><span class="gallery-caption">Tournament Matches</span></a>
+      <a href="#" class="gallery-item"><div class="img-slot"><img src="assets/gallery-4.jpg" alt="Coach training players on sideline" /></div><span class="gallery-caption">Coach Training Players</span></a>
+      <a href="#" class="gallery-item"><div class="img-slot"><img src="assets/gallery-5.jpg" alt="Trophy celebration on field" /></div><span class="gallery-caption">Trophy Celebrations</span></a>
+      <a href="#" class="gallery-item"><div class="img-slot"><img src="assets/gallery-6.jpg" alt="Team achievements floodlight match" /></div><span class="gallery-caption">Team Achievements</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 13. FAQ ===== -->
+<section class="section" style="background:var(--card);">
+  <div class="faq">
+    <h2 class="h2" style="text-align:center;">Frequently Asked Questions.</h2>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q">1. How can I join the college hockey team? <img src="assets/chevron.svg" alt="" /></button>
+        <div class="faq-a">Complete the Player Registration form above with your college register number and preferred position. Once submitted, you will receive an email with your morning trial slot on the Main AstroTurf Field.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q">2. Who is eligible to register? <img src="assets/chevron.svg" alt="" /></button><div class="faq-a">Open to all enrolled undergraduate and postgraduate students.</div></div>
+      <div class="faq-item"><button class="faq-q">3. Do I need previous hockey experience? <img src="assets/chevron.svg" alt="" /></button><div class="faq-a">No. Trials are open to beginners and experienced players alike.</div></div>
+      <div class="faq-item"><button class="faq-q">4. What are the daily practice timings? <img src="assets/chevron.svg" alt="" /></button><div class="faq-a">See the Daily Practice Schedule section above for the full weekly routine.</div></div>
+      <div class="faq-item"><button class="faq-q">5. How can I check my attendance? <img src="assets/chevron.svg" alt="" /></button><div class="faq-a">Use the Player Attendance section above, or click View Log next to your name.</div></div>
+      <div class="faq-item"><button class="faq-q">6. Where can I find upcoming match details? <img src="assets/chevron.svg" alt="" /></button><div class="faq-a">Upcoming matches and tournaments are listed in the Matches section above.</div></div>
+      <div class="faq-item"><button class="faq-q">7. Whom should I contact for registration assistance? <img src="assets/chevron.svg" alt="" /></button><div class="faq-a">Contact Coach Kannan L using the details in the Contact section below.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 14. Contact ===== -->
+<section class="section" id="contact" style="background:var(--bg);">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="eyebrow">Contact</span>
+        <h2 class="h2">Let's Connect.<br />Let's Build Champions.</h2>
+        <p class="lead">Have questions about joining the hockey team, training sessions, or tournaments? Get in touch with our coach.</p>
+        <div class="contact-list">
+          <div class="contact-item"><img src="assets/icon-user.svg" alt="" /><div><div class="k">Coach Name</div><div class="v">Coach Kannan L</div></div></div>
+          <div class="contact-item"><img src="assets/icon-mail.svg" alt="" /><div><div class="k">Official Email</div><div class="v">hockey.coach@sonatech.ac.in</div></div></div>
+          <div class="contact-item"><img src="assets/icon-phone.svg" alt="" /><div><div class="k">Contact Number</div><div class="v mono">+1 (555) 842-9100</div></div></div>
+          <div class="contact-item"><img src="assets/icon-college.svg" alt="" /><div><div class="k">College Name</div><div class="v">Sona College of Technology, Salem</div></div></div>
+          <div class="contact-item"><img src="assets/icon-pin.svg" alt="" /><div><div class="k">College Address</div><div class="v">Junction Main Road, Salem, Tamil Nadu 636005</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cName">Full Name <span class="req">*</span></label>
+              <input id="cName" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="cEmail">Email <span class="req">*</span></label>
+              <input id="cEmail" type="email" placeholder="you@college.edu" required />
+            </div>
+            <div class="field">
+              <label for="cPhone">Phone Number</label>
+              <input id="cPhone" type="tel" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject <span class="req">*</span></label>
+              <input id="cSubject" type="text" placeholder="Team Trials / Tournament Inquiry" required />
+            </div>
+            <div class="field full">
+              <label for="cMessage">Message <span class="req">*</span></label>
+              <textarea id="cMessage" placeholder="Write your message to Coach Kannan L..." required></textarea>
+            </div>
+            <div class="field full">
+              <button type="button" class="btn btn-gold btn-block" id="contactSend">Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 15. Footer ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark"><img src="assets/footer-logo.svg" alt="" /></span>
+          <span class="brand-name">Hockey Team</span>
+        </div>
+        <p>Official varsity field hockey program, coach portfolio, and player management platform for Sona College of Technology, Salem.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#coach">About Coach</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#players">Team Roster</a></li>
+          <li><a href="#schedule">Practice Schedule</a></li>
+          <li><a href="#register">Player Registration</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Coach Contact</h4>
+        <p>Coach Kannan L</p>
+        <p>hockey.coach@sonatech.ac.in</p>
+        <p class="mono">+1 (555) 842-9100</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow &amp; Portal</h4>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><img src="assets/social-instagram.svg" alt="" /></a>
+          <a href="#" aria-label="YouTube"><img src="assets/social-youtube.svg" alt="" /></a>
+          <a href="#" aria-label="College website"><img src="assets/social-web.svg" alt="" /></a>
+        </div>
+        <a href="#" class="admin-link"><img src="assets/icon-dashboard.svg" alt="" style="width:14px;height:14px" /> Coach Admin Dashboard</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 College Hockey Team. All Rights Reserved.</span>
+      <span>Main AstroTurf Stadium · Sona Campus, Salem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ----- Mobile nav -----
+  const menuToggle = document.getElementById('menuToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  menuToggle.addEventListener('click', () => primaryNav.classList.toggle('open'));
+  primaryNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => primaryNav.classList.remove('open')));
+
+  // ----- Player filter -----
+  document.querySelectorAll('#playerFilters .filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#playerFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.player').forEach(p => {
+        p.style.display = (f === 'all' || p.dataset.pos === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // ----- Schedule day tabs (visual state only) -----
+  document.querySelectorAll('#dayTabs .day-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#dayTabs .day-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ----- Match tabs (visual state only) -----
+  document.querySelectorAll('#matchTabs .match-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#matchTabs .match-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ----- FAQ accordion -----
+  document.querySelectorAll('#faqList .faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // ----- Registration form -> Google Apps Script -----
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1mlDV5FeK1l0-dt7-Te9VOdndKSulF6UuV2dHXmiQFxLa3GBXW17vgkLvodBEiQ_u/exec';
+
+  const form = document.getElementById('registrationForm');
+  const statusEl = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function showSuccess() {
+    statusEl.textContent = 'Thanks! Your registration has been received.';
+    statusEl.className = 'form-status ok';
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Registration';
+  }
+
+  function showError() {
+    statusEl.textContent = 'Something went wrong. Please try again.';
+    statusEl.className = 'form-status err';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Registration';
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+
+    if (!name || !email || !phone) {
+      statusEl.textContent = 'Please fill in name, email and phone.';
+      statusEl.className = 'form-status err';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    statusEl.textContent = '';
+    statusEl.className = 'form-status';
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+
+  // Contact form is visual only in this version
+  document.getElementById('contactSend').addEventListener('click', () => {
+    const s = document.getElementById('cName').value.trim();
+    alert(s ? 'Thanks ' + s + ', your message has been noted.' : 'Please enter your name.');
+  });
+</script>
+</body>
+</html>
